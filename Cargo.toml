@@ -31,7 +31,7 @@ sqlx = { version = "0.9", features = [
     "macros",
     "migrate",
     "runtime-tokio",
-    "tls-rustls",
+    "tls-rustls-aws-lc-rs",
     "postgres",
 ] }
 tokio = { version = "1.53", features = ["full"] }
