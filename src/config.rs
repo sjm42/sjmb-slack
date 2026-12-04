@@ -65,7 +65,7 @@ pub(crate) fn install_crypto_provider() -> anyhow::Result<()> {
     if rustls::crypto::CryptoProvider::get_default().is_none() {
         // Another caller can install the provider concurrently; either result
         // is fine as long as a process provider is available afterwards.
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     }
     anyhow::ensure!(
         rustls::crypto::CryptoProvider::get_default().is_some(),
@@ -76,6 +76,19 @@ pub(crate) fn install_crypto_provider() -> anyhow::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn default_crypto_provider_supports_hybrid_key_exchange() {
+        install_crypto_provider().unwrap();
+
+        let provider = rustls::crypto::CryptoProvider::get_default().unwrap();
+        assert!(
+            provider
+                .kx_groups
+                .iter()
+                .any(|group| group.name() == rustls::NamedGroup::X25519MLKEM768)
+        );
+    }
 
     #[test]
     fn debug_and_trace_are_scoped_to_the_application() {
