@@ -22,7 +22,7 @@ const PONG_TIMEOUT: Duration = Duration::from_secs(30);
 const START_TIMEOUT: Duration = Duration::from_secs(30);
 
 fn now() -> i64 {
-    Utc::now().timestamp()
+    Timestamp::now().as_second()
 }
 
 #[derive(Debug)]
@@ -621,7 +621,7 @@ fn next_cursor(response: &Value) -> anyhow::Result<String> {
 }
 
 fn retry_delay(backoff: u64, error: &anyhow::Error) -> Duration {
-    let jitter = (Utc::now().timestamp_subsec_millis() as u64) % 1000;
+    let jitter = (Timestamp::now().subsec_millisecond() as u64) % 1000;
     let delay = Duration::from_millis(backoff * 1000 + jitter);
     match error.downcast_ref::<ApiError>() {
         Some(ApiError::RateLimited(pause)) => delay.max(*pause),

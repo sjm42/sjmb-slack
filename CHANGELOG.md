@@ -17,6 +17,8 @@ them), which only touch `Cargo.lock`.
 - The program can be built without git, such as from a source archive. The branch
   and commit are then shown as `unknown` in the `--debug` log. Earlier the build
   failed.
+- Replaced the unmaintained date and time library chrono with jiff.
+- Library: `chrono::Utc` is no longer re-exported. `jiff::Timestamp` is.
 
 ### Fixed
 

@@ -1,6 +1,7 @@
 use std::sync::atomic::Ordering;
 
 use anyhow::{Context, bail};
+use jiff::Timestamp;
 use regex::Regex;
 use url::Url;
 
@@ -19,7 +20,7 @@ pub(crate) fn message_timestamp(ts: &str) -> anyhow::Result<i64> {
         bail!("invalid Slack message timestamp");
     }
     let seconds = seconds.parse::<i64>().context("Slack timestamp overflow")?;
-    chrono::DateTime::from_timestamp(seconds, 0).context("Slack timestamp out of range")?;
+    Timestamp::from_second(seconds).context("Slack timestamp out of range")?;
     Ok(seconds)
 }
 
@@ -120,6 +121,7 @@ mod tests {
     #[test]
     fn timestamps_use_message_seconds_and_reject_invalid_or_overflowing_input() {
         assert_eq!(message_timestamp("1234.567890").unwrap(), 1234);
+        assert_eq!(message_timestamp("253402207200").unwrap(), 253402207200);
         for value in [
             "",
             "-1.0",
@@ -128,6 +130,8 @@ mod tests {
             "NaN",
             "999999999999999999999",
             "9223372036854775807",
+            // The first second after the range of Timestamp
+            "253402207201",
         ] {
             assert!(message_timestamp(value).is_err(), "{value}");
         }

@@ -2,8 +2,8 @@
 
 #![forbid(unsafe_code)]
 
-pub use chrono::Utc;
 pub use clap::Parser;
+pub use jiff::Timestamp;
 pub use tracing::{Level, debug, error, info, warn};
 
 pub const MESSAGE_QUEUE_BOUND: usize = 256;
