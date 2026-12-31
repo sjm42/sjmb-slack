@@ -12,6 +12,8 @@ them), which only touch `Cargo.lock`.
 
 ## [Unreleased]
 
+## [1.7.6] - 2026-12-31
+
 ### Changed
 
 - The program can be built without git, such as from a source archive. The branch
@@ -424,7 +426,8 @@ Commits: "Working somewhat" (80ba2d5), "URL logging works" (db21442),
 
 Commits: "Init" (246bfd4)
 
-[Unreleased]: https://github.com/sjm42/sjmb-slack/compare/ae42c77...master
+[Unreleased]: https://github.com/sjm42/sjmb-slack/compare/072f014...master
+[1.7.6]: https://github.com/sjm42/sjmb-slack/compare/ae42c77...072f014
 [1.7.5]: https://github.com/sjm42/sjmb-slack/compare/59d7728...ae42c77
 [1.7.4]: https://github.com/sjm42/sjmb-slack/compare/22024d3...59d7728
 [1.7.3]: https://github.com/sjm42/sjmb-slack/compare/6ad6707...22024d3
