@@ -475,7 +475,7 @@ downstream fetchers remain responsible for their own destination, response-size,
 ```sh
 cargo run -- --verbose --bot-config /path/to/config.json
 cargo fmt --check
-cargo clippy --all-targets
+cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 

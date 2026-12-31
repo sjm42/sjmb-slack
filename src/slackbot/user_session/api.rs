@@ -81,9 +81,9 @@ pub(crate) struct SessionApi {
 impl SessionApi {
     #[cfg(test)]
     pub(super) fn test_endpoint(address: std::net::SocketAddr) -> Arc<Self> {
-        crate::config::install_crypto_provider().unwrap();
+        let provider = crate::config::install_crypto_provider().unwrap();
         let connector = hyper_rustls::HttpsConnectorBuilder::new()
-            .with_native_roots()
+            .with_provider_and_native_roots(provider)
             .unwrap()
             .https_or_http()
             .enable_http1()
@@ -98,9 +98,9 @@ impl SessionApi {
     }
 
     pub fn new(config: &SlackWorkspace) -> anyhow::Result<Arc<Self>> {
-        crate::config::install_crypto_provider()?;
+        let provider = crate::config::install_crypto_provider()?;
         let connector = hyper_rustls::HttpsConnectorBuilder::new()
-            .with_native_roots()?
+            .with_provider_and_native_roots(provider)?
             .https_only()
             .enable_http1()
             .enable_http2()
@@ -224,7 +224,7 @@ mod tests {
         headers: &str,
         body: &str,
     ) -> (SessionApi, tokio::task::JoinHandle<String>) {
-        crate::config::install_crypto_provider().unwrap();
+        let provider = crate::config::install_crypto_provider().unwrap();
         let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
         let address = listener.local_addr().unwrap();
         let length = if headers.to_ascii_lowercase().contains("content-length:")
@@ -259,7 +259,7 @@ mod tests {
             request
         });
         let connector = hyper_rustls::HttpsConnectorBuilder::new()
-            .with_native_roots()
+            .with_provider_and_native_roots(provider)
             .unwrap()
             .https_or_http()
             .enable_http1()

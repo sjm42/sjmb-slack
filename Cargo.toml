@@ -41,7 +41,7 @@ url = "2.5"
 tokio-tungstenite = { version = "0.30", optional = true, default-features = false, features = ["connect", "rustls-tls-native-roots"] }
 hyper = { version = "1.13", optional = true, features = ["client", "http1", "http2"] }
 hyper-util = { version = "0.1", optional = true, features = ["client-legacy", "http1", "http2", "tokio"] }
-hyper-rustls = { version = "0.27", optional = true, default-features = false, features = ["http1", "http2", "native-tokio", "ring"] }
+hyper-rustls = { version = "0.27.11", optional = true, default-features = false, features = ["http1", "http2", "native-tokio", "ring"] }
 http-body-util = { version = "0.1", optional = true }
 bytes = { version = "1.12", optional = true }
 
@@ -52,7 +52,7 @@ build-data = "0.3"
 
 [dev-dependencies]
 tokio = { version = "1.54", features = ["test-util"] }
-hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "http2", "native-tokio", "ring"] }
+hyper-rustls = { version = "0.27.11", default-features = false, features = ["http1", "http2", "native-tokio", "ring"] }
 
 
 [profile.release]

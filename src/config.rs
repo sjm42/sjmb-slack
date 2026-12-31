@@ -1,7 +1,9 @@
 // config.rs
 
-use std::env;
+use std::{env, sync::Arc};
 
+use anyhow::Context;
+use rustls::crypto::CryptoProvider;
 use tracing_subscriber::{filter::Targets, layer::SubscriberExt, util::SubscriberInitExt};
 
 use crate::*;
@@ -61,27 +63,25 @@ impl OptsCommon {
     }
 }
 
-pub(crate) fn install_crypto_provider() -> anyhow::Result<()> {
-    if rustls::crypto::CryptoProvider::get_default().is_none() {
+/// Make sure that a process-wide rustls crypto provider is installed, and return it.
+pub(crate) fn install_crypto_provider() -> anyhow::Result<Arc<CryptoProvider>> {
+    if CryptoProvider::get_default().is_none() {
         // Another caller can install the provider concurrently; either result
         // is fine as long as a process provider is available afterwards.
         let _ = rustls::crypto::aws_lc_rs::default_provider().install_default();
     }
-    anyhow::ensure!(
-        rustls::crypto::CryptoProvider::get_default().is_some(),
-        "Could not install rustls crypto provider"
-    );
-    Ok(())
+    CryptoProvider::get_default()
+        .cloned()
+        .context("Could not install rustls crypto provider")
 }
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
     #[test]
     fn default_crypto_provider_supports_hybrid_key_exchange() {
-        install_crypto_provider().unwrap();
-
-        let provider = rustls::crypto::CryptoProvider::get_default().unwrap();
+        let provider = install_crypto_provider().unwrap();
         assert!(
             provider
                 .kx_groups

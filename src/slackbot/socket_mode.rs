@@ -471,7 +471,7 @@ mod tests {
 
     impl FakeSlack {
         async fn new(responses: Vec<(u16, &'static str, serde_json::Value)>) -> Self {
-            crate::config::install_crypto_provider().unwrap();
+            let provider = crate::config::install_crypto_provider().unwrap();
             let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
             let address = listener.local_addr().unwrap();
             let requests = Arc::new(Mutex::new(Vec::new()));
@@ -502,7 +502,7 @@ mod tests {
                 }
             });
             let connector = hyper_rustls::HttpsConnectorBuilder::new()
-                .with_native_roots()
+                .with_provider_and_native_roots(provider)
                 .unwrap()
                 .https_or_http()
                 .enable_http1()
