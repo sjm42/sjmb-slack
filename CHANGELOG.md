@@ -12,6 +12,17 @@ them), which only touch `Cargo.lock`.
 
 ## [Unreleased]
 
+### Changed
+
+- The program can be built without git, such as from a source archive. The branch
+  and commit are then shown as `unknown` in the `--debug` log. Earlier the build
+  failed.
+
+### Fixed
+
+- The commit shown in the `--debug` log is always the one that was built. It could
+  be an older one.
+
 ## [1.7.5] - 2026-12-31
 
 ### Added

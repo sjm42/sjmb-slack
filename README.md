@@ -46,7 +46,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what has changed between versions.
 
 - Rust 1.94 or newer. `rust-toolchain.toml` selects the stable toolchain with `rustup`.
 - A C compiler, for AWS-LC.
-- Git, and a git checkout of this repository: the build records the branch and commit.
+- Optionally git, and a git checkout of this repository: the build records the branch and commit.
 - A PostgreSQL database.
 - A Slack app installed to each workspace, or your own Slack session.
 
@@ -463,7 +463,7 @@ downstream fetchers remain responsible for their own destination, response-size,
 - `src/harvest.rs`: Slack link decoding, URL validation/limits, and message timestamps.
 - `src/url_filter.rs`: global/workspace host rules, DNS resolution, and public-address policy.
 - `src/limits.rs`: bounded expiring caches, discard counters, and console text bounds.
-- `build.rs`: injects build metadata (`GIT_BRANCH`, `GIT_COMMIT`, `SOURCE_TIMESTAMP`, `RUSTC_VERSION`) and fails the build if metadata emission fails.
+- `build.rs`: injects build metadata (`GIT_BRANCH`, `GIT_COMMIT`, `SOURCE_TIMESTAMP`, `RUSTC_VERSION`). They are `unknown` where they are not available, such as the git values in a build without git.
 - `config/sjmb_slack.json`: example runtime config for Socket Mode.
 - `config/sjmb_slack.user-session.json`: example runtime config for the user-session backend.
 - `config/sjmb_slack.manifest.yaml`: Slack app manifest for scopes, Socket Mode, and event subscriptions.

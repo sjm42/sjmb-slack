@@ -46,10 +46,6 @@ http-body-util = { version = "0.1", optional = true }
 bytes = { version = "1.12", optional = true }
 
 
-[build-dependencies]
-anyhow = "1.0"
-build-data = "0.3"
-
 [dev-dependencies]
 tokio = { version = "1.54", features = ["test-util"] }
 hyper-rustls = { version = "0.27.11", default-features = false, features = ["http1", "http2", "native-tokio", "ring"] }

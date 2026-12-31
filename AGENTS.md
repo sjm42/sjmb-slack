@@ -15,7 +15,7 @@ This repository is a Rust 2024 crate with one executable and a small library cor
 - `src/db_util.rs`: lazy PostgreSQL pool and time-limited URL inserts, without retries.
 - `config/sjmb_slack.json` and `config/sjmb_slack.user-session.json`: example runtime configs for the two backends.
 - `config/sjmb_slack.manifest.yaml`: Slack app manifest for scopes and event subscriptions.
-- `build.rs`: injects build metadata (git commit/branch, compiler info) and fails the build if metadata emission fails.
+- `build.rs`: injects build metadata (git commit/branch, compiler info), or `unknown` where it is not available.
 - `install.sh`: copies release binary to `$HOME/sjmb_slack/bin`.
 - `README.md`: user documentation. `CHANGELOG.md`: release history.
 
