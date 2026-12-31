@@ -12,6 +12,8 @@ them), which only touch `Cargo.lock`.
 
 ## [Unreleased]
 
+## [1.7.5] - 2026-12-31
+
 ### Added
 
 - This changelog.
@@ -22,6 +24,7 @@ them), which only touch `Cargo.lock`.
 
 ### Changed
 
+- Updated dependencies, including `slack-morphism` 2.36.
 - Renamed `LICENSE` to `LICENSE-APACHE`.
 
 ### Fixed
@@ -408,7 +411,8 @@ Commits: "Working somewhat" (80ba2d5), "URL logging works" (db21442),
 
 Commits: "Init" (246bfd4)
 
-[Unreleased]: https://github.com/sjm42/sjmb-slack/compare/59d7728...master
+[Unreleased]: https://github.com/sjm42/sjmb-slack/compare/ae42c77...master
+[1.7.5]: https://github.com/sjm42/sjmb-slack/compare/59d7728...ae42c77
 [1.7.4]: https://github.com/sjm42/sjmb-slack/compare/22024d3...59d7728
 [1.7.3]: https://github.com/sjm42/sjmb-slack/compare/6ad6707...22024d3
 [1.7.2]: https://github.com/sjm42/sjmb-slack/compare/dc8bad5...6ad6707
