@@ -12,6 +12,12 @@ them), which only touch `Cargo.lock`.
 
 ## [Unreleased]
 
+## [1.7.7] - 2027-01-01
+
+### Changed
+
+- Updated dependencies, including `jiff` 1.2.
+
 ## [1.7.6] - 2026-12-31
 
 ### Changed
@@ -426,7 +432,8 @@ Commits: "Working somewhat" (80ba2d5), "URL logging works" (db21442),
 
 Commits: "Init" (246bfd4)
 
-[Unreleased]: https://github.com/sjm42/sjmb-slack/compare/072f014...master
+[Unreleased]: https://github.com/sjm42/sjmb-slack/compare/4334bf6...master
+[1.7.7]: https://github.com/sjm42/sjmb-slack/compare/072f014...4334bf6
 [1.7.6]: https://github.com/sjm42/sjmb-slack/compare/ae42c77...072f014
 [1.7.5]: https://github.com/sjm42/sjmb-slack/compare/59d7728...ae42c77
 [1.7.4]: https://github.com/sjm42/sjmb-slack/compare/22024d3...59d7728
